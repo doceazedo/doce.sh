@@ -97,6 +97,7 @@ export const SOCIALS = {
 		icon: siLastdotfm.svg,
 		url: "https://www.last.fm/user/doceazedo911",
 		label: "Last.fm",
+		handle: "doceazedo911",
 	},
 	discogs: {
 		icon: siDiscogs.svg,

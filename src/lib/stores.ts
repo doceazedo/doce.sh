@@ -1,9 +1,7 @@
 import { writable } from "svelte/store";
-import type { LastPlayedTracksRecord } from "./pocketbase-types";
+import type { Track } from "./types";
 
-export const LAST_PLAYED_TRACKS = writable<
-	Required<LastPlayedTracksRecord>[] | null
->(null);
+export const LAST_PLAYED_TRACKS = writable<Track[] | null>(null);
 
 export const IS_DESKTOP = writable(false);
 

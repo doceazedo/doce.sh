@@ -11,9 +11,6 @@ export const Collections = {
 	Mfas: "_mfas",
 	Otps: "_otps",
 	Superusers: "_superusers",
-	LastPlayedGames: "last_played_games",
-	LastPlayedTracks: "last_played_tracks",
-	Movies: "movies",
 	Status: "status",
 	Users: "users",
 } as const
@@ -97,42 +94,6 @@ export type SuperusersRecord = {
 	verified?: boolean
 }
 
-export type LastPlayedGamesRecord = {
-	cover_url: string
-	created: IsoAutoDateString
-	id: string
-	last_played?: IsoDateString
-	name: string
-	playtime_2weeks?: number
-	store_url?: string
-	updated: IsoAutoDateString
-}
-
-export type LastPlayedTracksRecord = {
-	artist?: string
-	cover_url?: string
-	created: IsoAutoDateString
-	id: string
-	now_playing?: boolean
-	played?: IsoDateString
-	track?: string
-	updated: IsoAutoDateString
-}
-
-export type MoviesRecord = {
-	created: IsoAutoDateString
-	id: string
-	liked?: boolean
-	poster?: string
-	rating?: number
-	release_year?: number
-	reviewed?: boolean
-	title: string
-	updated: IsoAutoDateString
-	url: string
-	watched: IsoDateString
-}
-
 export type StatusRecord = {
 	created: IsoAutoDateString
 	feeling_en?: string
@@ -162,9 +123,6 @@ export type ExternalauthsResponse<Texpand = unknown> = Required<ExternalauthsRec
 export type MfasResponse<Texpand = unknown> = Required<MfasRecord> & BaseSystemFields<Texpand>
 export type OtpsResponse<Texpand = unknown> = Required<OtpsRecord> & BaseSystemFields<Texpand>
 export type SuperusersResponse<Texpand = unknown> = Required<SuperusersRecord> & AuthSystemFields<Texpand>
-export type LastPlayedGamesResponse<Texpand = unknown> = Required<LastPlayedGamesRecord> & BaseSystemFields<Texpand>
-export type LastPlayedTracksResponse<Texpand = unknown> = Required<LastPlayedTracksRecord> & BaseSystemFields<Texpand>
-export type MoviesResponse<Texpand = unknown> = Required<MoviesRecord> & BaseSystemFields<Texpand>
 export type StatusResponse<Texpand = unknown> = Required<StatusRecord> & BaseSystemFields<Texpand>
 export type UsersResponse<Texpand = unknown> = Required<UsersRecord> & AuthSystemFields<Texpand>
 
@@ -176,9 +134,6 @@ export type CollectionRecords = {
 	_mfas: MfasRecord
 	_otps: OtpsRecord
 	_superusers: SuperusersRecord
-	last_played_games: LastPlayedGamesRecord
-	last_played_tracks: LastPlayedTracksRecord
-	movies: MoviesRecord
 	status: StatusRecord
 	users: UsersRecord
 }
@@ -189,9 +144,6 @@ export type CollectionResponses = {
 	_mfas: MfasResponse
 	_otps: OtpsResponse
 	_superusers: SuperusersResponse
-	last_played_games: LastPlayedGamesResponse
-	last_played_tracks: LastPlayedTracksResponse
-	movies: MoviesResponse
 	status: StatusResponse
 	users: UsersResponse
 }

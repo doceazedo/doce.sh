@@ -32,11 +32,8 @@
 	import { browser } from "$app/environment";
 	import { elasticFly } from "$lib/utils/transitions";
 	import { onVisible } from "$lib/utils/actions";
-	import type {
-		LastPlayedGamesRecord,
-		StatusRecord,
-	} from "$lib/pocketbase-types";
-	import type { MoviesApiResponse } from "$lib/types";
+	import type { StatusRecord } from "$lib/pocketbase-types";
+	import type { Artist, GamesApiResponse, MoviesApiResponse } from "$lib/types";
 	import { siGodotengine } from "simple-icons";
 	import TennisPlayer from "$lib/components/icons/tennis-player.svg?component";
 	import Deadlock from "$lib/components/icons/deadlock.svg?component";
@@ -62,17 +59,12 @@
 		},
 	]);
 
-	let lastPlayedGamesUpdatedAt = $state<Date>();
+	let lastPlayedGamesUpdatedAt = $state<Date | null>(null);
 	const getLastPlayedGames = async () => {
 		try {
 			const resp = await fetch("/api/now/games");
-			const data = (await resp.json()) as {
-				games: LastPlayedGamesRecord[];
-				updatedAt: string;
-			};
-			lastPlayedGamesUpdatedAt = data?.updatedAt
-				? new Date(data.updatedAt)
-				: undefined;
+			const data = (await resp.json()) as GamesApiResponse;
+			if (data.updatedAt) lastPlayedGamesUpdatedAt = new Date(data.updatedAt);
 			return data.games;
 		} catch (_error) {
 			return [];
@@ -83,13 +75,8 @@
 	const getTopArtists = async () => {
 		try {
 			const resp = await fetch("/api/now/artists");
-			const data = await resp.json();
-			return data as {
-				name: string;
-				image: string;
-				plays: number;
-				url: string;
-			}[];
+			const data = (await resp.json()) as Artist[] | null;
+			return data;
 		} catch (_error) {
 			return null;
 		}
@@ -252,17 +239,14 @@
 		}}
 	>
 		{#snippet details(game)}
-			{@const lastPlayed2WeeksAgo =
-				new Date(game.last_played || 0).getTime() >=
-				new Date().getTime() - 14 * 24 * 60 * 60 * 1000}
 			<div class="flex items-center justify-center gap-1">
-				{#if game.playtime_2weeks && lastPlayed2WeeksAgo}
+				{#if game.playtime_2weeks}
 					<GamepadLineDevice class="text-body size-4" />
 				{:else}
 					<CalendarCheckLineBusiness class="text-body size-4" />
 				{/if}
 				<p class="text-body [&>span]:text-foreground text-center text-sm">
-					{#if game.playtime_2weeks && lastPlayed2WeeksAgo}
+					{#if game.playtime_2weeks}
 						{@html m.played_last_two_weeks({
 							time:
 								game.playtime_2weeks >= 60
@@ -272,10 +256,6 @@
 					{:else if game.last_played}
 						{@html m.last_played_game({
 							date: timeAgo(new Date(game.last_played)),
-						})}
-					{:else if game.updated}
-						{@html m.updated_at({
-							date: new Date(game.updated).toLocaleDateString(getLocale()),
 						})}
 					{/if}
 				</p>
@@ -306,10 +286,7 @@
 					{:else}
 						{#each $LAST_PLAYED_TRACKS as track}
 							<a
-								href="https://www.last.fm/music/{track.artist.replaceAll(
-									' ',
-									'+',
-								)}/_/{track.track.replaceAll(' ', '+')}"
+								href={track.url}
 								target="_blank"
 								rel="noopener noreferrer"
 								class="ease-elastic flex items-center gap-3 transition-all hover:scale-105"

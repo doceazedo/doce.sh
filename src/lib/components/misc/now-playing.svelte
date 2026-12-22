@@ -1,11 +1,9 @@
 <script lang="ts">
 	import { Button } from "$lib/components/ui/button";
 	import { LAST_PLAYED_TRACKS } from "$lib/stores";
-	import type { LastPlayedTracksRecord } from "$lib/pocketbase-types";
+	import type { Track } from "$lib/types";
 
-	let currentTrack = $derived<LastPlayedTracksRecord | null>(
-		$LAST_PLAYED_TRACKS?.[0] || null,
-	);
+	let currentTrack = $derived<Track | null>($LAST_PLAYED_TRACKS?.[0] || null);
 </script>
 
 {#if currentTrack}

@@ -366,3 +366,33 @@ export type MoviesApiResponse = {
 	updatedAt: string | null;
 	movies: Movie[];
 };
+
+export type Track = {
+	artist: string;
+	track: string;
+	cover_url: string;
+	url: string;
+	now_playing: boolean;
+	played: string | null;
+};
+
+export type Artist = {
+	name: string;
+	image: string;
+	plays: number;
+	url: string;
+};
+
+export type Game = {
+	id: string;
+	name: string;
+	cover_url: string;
+	store_url: string;
+	playtime_2weeks: number;
+	last_played: string | null;
+};
+
+export type GamesApiResponse = {
+	updatedAt: string | null;
+	games: Game[];
+};
